@@ -3576,9 +3576,26 @@ td .stars{font-size:.82rem}
 (function(){
   var titles = {"p-about": "عن الشيف والموقع | Ikhtiyarat", "p-accessories": "إكسسوارات | Ikhtiyarat", "p-adawat": "أدوات وأجهزة المطبخ | Ikhtiyarat", "p-car": "إكسسوارات سيارات | Ikhtiyarat", "p-categories": "كل الأقسام | Ikhtiyarat", "p-chef-tools": "أدوات الشيف محمد | Ikhtiyarat", "p-electronics": "إلكترونيات | Ikhtiyarat", "p-index": "Ikhtiyarat | ترشيحات مختارة: مطبخ، إلكترونيات، أدوات وأكتر", "p-kahraba": "أدوات كهربائية | Ikhtiyarat", "p-markets": "الأسواق وبرامج العمولة | Ikhtiyarat", "p-nye-menu": "خطة منيو رأس السنة لمطعم أو كافيه | Ikhtiyarat", "p-phones": "هواتف | Ikhtiyarat", "p-privacy": "سياسة الخصوصية والإفصاح عن العمولة | Ikhtiyarat", "p-recipe-caesar": "سلطة سيزر بالفراخ المشوي | Ikhtiyarat", "p-recipe-cake": "مولتن كيك بالشوكولاتة | Ikhtiyarat", "p-recipe-pasta": "مكرونة سيفود بصوص كريمي | Ikhtiyarat", "p-recipe-puree": "بطاطس بيوريه بالزبدة | Ikhtiyarat", "p-recipe-rice": "رز معمر بالفرن | Ikhtiyarat", "p-recipe-soup": "شوربة كريمة الدجاج والمشروم | Ikhtiyarat", "p-recipe": "بيكاتا فراخ بصوص الليمون والكبر | Ikhtiyarat", "p-review": "إزاي تختار سكينة الشيف: المقاس والخامة والتوازن | Ikhtiyarat", "p-tajhiz": "تجهيز مطبخ مطعم أو كافيه من الصفر | Ikhtiyarat", "p-wasfat": "وصفات | Ikhtiyarat"};
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  function pickTarget(){
+    var h = location.hash.replace(/^#\/?/, '');
+    if(!h){
+      var m = location.search.match(/[?&]p=([^&]+)/);
+      if(m) h = decodeURIComponent(m[1]);
+    }
+    if(!h){
+      var enc = location.href.match(/%23\/?([a-z0-9-]+)/i);
+      if(enc) h = enc[1];
+    }
+    if(!h){
+      var seg = location.pathname.replace(/\/+$/, '').split('/').pop();
+      if(seg && seg !== 'ikhtiyarat' && seg !== 'index.html') h = seg;
+    }
+    if(!h) h = 'p-index';
+    if(h.indexOf('p-') !== 0) h = 'p-' + h;
+    return h;
+  }
   function go(){
-    var h = location.hash.replace('#/','').replace('#','') || 'p-index';
-    if(h.indexOf('p-')!==0) h='p-'+h;
+    var h = pickTarget();
     var found=false;
     pages.forEach(function(p){ var on = p.id===h; p.style.display = on?'':'none'; if(on) found=true; });
     if(!found){ pages.forEach(function(p){ p.style.display = p.id==='p-index'?'':'none'; }); h='p-index'; }
